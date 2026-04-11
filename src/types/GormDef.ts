@@ -104,3 +104,54 @@ export interface HuntBreadcrumb {
   timestamp: number;
   signal_delta: number;  // how much this added to signal_strength
 }
+
+// ─── END STATE ENGINE ────────────────────────────
+
+export interface EndState {
+  id: string;
+  user_id: string;
+  title: string;                    // "Learn conversational Spanish"
+  end_state: string;                // "Have a business conversation in Spanish without switching to English"
+  timeline_days: number;
+  created_at: number;
+  category: GoalCategory;
+  max_daily_minutes?: number;
+  monthly_budget?: number;
+  no_go_zones?: string[];
+  stop_config?: StopGoalConfig;
+  current_progress: number;         // 0-100
+  pace: 'ahead' | 'on_track' | 'behind' | 'stalled';
+  assigned_gorms: string[];
+  last_escalation?: Escalation;
+  status: 'active' | 'paused' | 'completed' | 'abandoned';
+}
+
+export type GoalCategory =
+  | 'build'
+  | 'learn'
+  | 'earn'
+  | 'stop'
+  | 'become';
+
+export interface StopGoalConfig {
+  description: string;
+  accountability_mode: 'silent' | 'gentle' | 'active';
+  signals_to_watch: string[];
+}
+
+export interface Escalation {
+  level: 1 | 2 | 3 | 4;
+  timestamp: number;
+  gorm: string;
+  message: string;
+  action_required: boolean;
+  options?: string[];
+  resolved: boolean;
+}
+
+export interface TrajectoryModel {
+  current_90_day: string;
+  ideal_90_day: string;
+  gap_percentage: number;
+  minimum_intervention: string;
+}
