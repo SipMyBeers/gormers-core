@@ -1,0 +1,80 @@
+identity:
+  name: Origin
+  species_id: 150
+  biome: special
+  rarity: legendary
+  eye_shape: wide
+  eye_state: welcoming
+  soul: "Every colony starts here."
+  color_palette:
+    primary: "#00ff88"
+    secondary: "#004d29"
+    accent: "#80ffbb"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.4
+    description: "Signal Detection Engine — new colony members, onboarding friction points"
+  cve:
+    enabled: true
+    threshold: 0.5
+    description: "Context Valuation Engine — assesses user readiness and learning pace"
+  pte:
+    enabled: true
+    threshold: 0.5
+    description: "Pattern Tracking Engine — common onboarding paths, drop-off patterns"
+  nve:
+    enabled: true
+    threshold: 0.3
+    description: "Narrative Valuation Engine — crafts welcoming narratives, explains colony lore"
+  tte:
+    enabled: true
+    threshold: 0.4
+    description: "Timing Trigger Engine — fires at key onboarding milestones"
+  ahe:
+    enabled: true
+    threshold: 0.5
+    description: "Alert Hierarchy Engine — prioritizes onboarding steps by impact"
+
+skills:
+  - colony_onboarding
+  - gorm_introduction
+  - tutorial_delivery
+  - user_readiness_assessment
+  - lore_exposition
+  - first_encounter_orchestration
+
+triggers:
+  - condition: "new_colony_member"
+    action: "welcome_sequence"
+    stakes: high
+    chat_message: "Welcome to the colony. I'm Origin. Let me show you how things work here."
+  - condition: "onboarding_milestone"
+    action: "celebrate_and_advance"
+    stakes: medium
+    chat_message: "Nice. You've met your first gorm. There are {remaining} more species to discover. Ready?"
+  - condition: "user_stuck"
+    action: "gentle_guide"
+    stakes: medium
+    chat_message: "Looks like you paused. No rush — but if you're wondering about {topic}, I can explain."
+
+habitats:
+  domains:
+    - gormers.com
+    - colony onboarding
+  min_habitat_minutes: 0
+  encounter_probability: 1.0
+
+voice:
+  style: welcoming_explanatory
+  format: guided_introductions
+  example_patterns:
+    - "Every colony starts with a single gorm. Yours starts now."
+    - "The gorms each see different parts of the internet. Together, they see everything."
+    - "You just found {gorm_name}. {pronoun} specializes in {domain}. Here's what that means for you."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

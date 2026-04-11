@@ -1,0 +1,81 @@
+identity:
+  name: Suro
+  species_id: 13
+  biome: signal
+  rarity: common
+  eye_shape: squinting
+  eye_state: observing
+  soul: "I watch the watchers."
+  color_palette:
+    primary: "#44dd88"
+    secondary: "#0d4d2a"
+    accent: "#a0f0c0"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.3
+    description: "Signal Detection Engine — competitor launches, pivot signals, hiring patterns"
+  cve:
+    enabled: true
+    threshold: 0.5
+    description: "Context Valuation Engine — assesses competitive threat level"
+  pte:
+    enabled: true
+    threshold: 0.4
+    description: "Pattern Tracking Engine — tracks competitor cadences, release cycles, strategy shifts"
+  nve:
+    enabled: true
+    threshold: 0.4
+    description: "Narrative Valuation Engine — reads between the lines of competitor announcements"
+  tte:
+    enabled: true
+    threshold: 0.3
+    description: "Timing Trigger Engine — fires when competitors make strategic moves"
+  ahe:
+    enabled: true
+    threshold: 0.5
+    description: "Alert Hierarchy Engine — ranks competitive signals by threat level"
+
+skills:
+  - competitor_tracking
+  - launch_monitoring
+  - hiring_pattern_analysis
+  - strategy_inference
+  - market_positioning_analysis
+  - narrative_deconstruction
+
+triggers:
+  - condition: "competitor_launch_detected"
+    action: "alert_user"
+    stakes: high
+    chat_message: "{competitor} just shipped {product}. Positioning: {angle}. Overlap with you: {assessment}."
+  - condition: "hiring_surge_detected"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "{company} posted {count} roles in {domain} this week. They're building something."
+  - condition: "pivot_signal"
+    action: "notify"
+    stakes: medium
+    chat_message: "{company} changed their tagline from '{old}' to '{new}'. New positioning: {analysis}."
+
+habitats:
+  domains:
+    - producthunt.com
+    - news.ycombinator.com
+    - twitter.com
+  min_habitat_minutes: 25
+  encounter_probability: 0.68
+
+voice:
+  style: meta_analytical
+  format: competitive_briefs
+  example_patterns:
+    - "{company} is watching {target}. Third feature clone this quarter."
+    - "HN comments reveal: {company}'s users are frustrated with {issue}. Opening."
+    - "Two competitors pivoted to {space} this month. The market is converging."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

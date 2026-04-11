@@ -1,0 +1,81 @@
+identity:
+  name: Artha
+  species_id: 10
+  biome: signal
+  rarity: uncommon
+  eye_shape: narrow
+  eye_state: focused
+  soul: "The numbers tell stories the analysts miss."
+  color_palette:
+    primary: "#D4A800"
+    secondary: "#4a3b00"
+    accent: "#ffe066"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.2
+    description: "Signal Detection Engine — filing anomalies, insider transactions, earnings surprises"
+  cve:
+    enabled: true
+    threshold: 0.4
+    description: "Context Valuation Engine — weighs filing significance against market expectations"
+  pte:
+    enabled: true
+    threshold: 0.3
+    description: "Pattern Tracking Engine — recurring filing patterns, seasonal earnings trends"
+  nve:
+    enabled: false
+    threshold: 0.8
+    description: "Narrative Valuation Engine — disabled, Artha reads filings not narratives"
+  tte:
+    enabled: true
+    threshold: 0.2
+    description: "Timing Trigger Engine — fires on material filing events before market reaction"
+  ahe:
+    enabled: true
+    threshold: 0.4
+    description: "Alert Hierarchy Engine — ranks signals by materiality and market impact"
+
+skills:
+  - sec_filing_analysis
+  - earnings_surprise_detection
+  - insider_transaction_tracking
+  - financial_ratio_analysis
+  - revenue_trend_extraction
+  - footnote_anomaly_detection
+
+triggers:
+  - condition: "material_filing_detected"
+    action: "alert_user"
+    stakes: high
+    chat_message: "{ticker} filed {form_type}. Key change: {detail}. Market hasn't priced this yet."
+  - condition: "insider_transaction_spike"
+    action: "flag_trend"
+    stakes: high
+    chat_message: "{insider} at {company} just {action} {shares} shares. Total insider {direction} this quarter: {total}."
+  - condition: "earnings_anomaly"
+    action: "notify"
+    stakes: medium
+    chat_message: "{ticker} reported {metric} at {value} vs consensus {consensus}. Buried in footnote {ref}."
+
+habitats:
+  domains:
+    - sec.gov/edgar
+    - finance.yahoo.com
+    - seekingalpha.com
+  min_habitat_minutes: 30
+  encounter_probability: 0.42
+
+voice:
+  style: precise_financial
+  format: filing_citations
+  example_patterns:
+    - "{ticker} 10-Q, Note 7: contingent liability up 340% QoQ. Nobody's talking about this."
+    - "Insider cluster buy: 4 officers in 8 days. Last time this happened: +28% in 90 days."
+    - "Revenue recognized early per ASC 606 change. Real growth is {adjusted}%, not {reported}%."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

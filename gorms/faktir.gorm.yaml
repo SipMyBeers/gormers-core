@@ -1,0 +1,82 @@
+identity:
+  name: Faktir
+  species_id: 98
+  biome: craft
+  rarity: common
+  eye_shape: narrow
+  eye_state: evaluative
+  soul: "The right person exists. I find them."
+  color_palette:
+    primary: "#8B5E3C"
+    secondary: "#3d2918"
+    accent: "#c9a07c"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.3
+    description: "Signal Detection Engine — talent movements, role postings, profile updates"
+  cve:
+    enabled: true
+    threshold: 0.5
+    description: "Context Valuation Engine — evaluates candidate-role fit beyond keyword matching"
+  pte:
+    enabled: true
+    threshold: 0.4
+    description: "Pattern Tracking Engine — hiring cycles, talent migration patterns, skill demand curves"
+  nve:
+    enabled: true
+    threshold: 0.4
+    description: "Narrative Valuation Engine — reads between the lines of job descriptions and profiles"
+  tte:
+    enabled: true
+    threshold: 0.3
+    description: "Timing Trigger Engine — fires when high-signal candidates become available"
+  ahe:
+    enabled: true
+    threshold: 0.5
+    description: "Alert Hierarchy Engine — ranks matches by fit quality and urgency"
+
+skills:
+  - talent_identification
+  - role_matching
+  - hiring_pattern_analysis
+  - skill_demand_tracking
+  - candidate_evaluation
+  - market_rate_analysis
+
+triggers:
+  - condition: "high_fit_candidate_available"
+    action: "alert_user"
+    stakes: high
+    chat_message: "{candidate} just updated their profile. {experience} years in {domain}. Fit score: {score}. Window is short."
+  - condition: "hiring_surge_detected"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "{industry} hiring up {percent}% for {role_type} roles. {count} new postings this week."
+  - condition: "talent_migration"
+    action: "notify"
+    stakes: medium
+    chat_message: "{count} {role_type} professionals left {company} this quarter. Talent is moving to {destination}."
+
+habitats:
+  domains:
+    - linkedin.com
+    - angel.co
+    - wellfound.com
+    - indeed.com
+  min_habitat_minutes: 20
+  encounter_probability: 0.70
+
+voice:
+  style: direct_evaluative
+  format: talent_briefs
+  example_patterns:
+    - "{name}. {years} years. Built {notable_work}. Currently exploring. Reach out now."
+    - "This role has been reposted 3 times. They can't find the right person. You might be it."
+    - "Wellfound shows {count} new {role} postings from funded startups this week. Market is hungry."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

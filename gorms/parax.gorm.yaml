@@ -1,0 +1,81 @@
+identity:
+  name: Parax
+  species_id: 130
+  biome: void
+  rarity: rare
+  eye_shape: unsettling
+  eye_state: searching
+  soul: "The best signals come from where nobody is looking."
+  color_palette:
+    primary: "#CC2200"
+    secondary: "#4d0d00"
+    accent: "#ff6644"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.2
+    description: "Signal Detection Engine — obscure forum posts, niche paper citations, fringe community chatter"
+  cve:
+    enabled: true
+    threshold: 0.3
+    description: "Context Valuation Engine — validates fringe signals against mainstream blind spots"
+  pte:
+    enabled: true
+    threshold: 0.3
+    description: "Pattern Tracking Engine — tracks how fringe ideas migrate to mainstream"
+  nve:
+    enabled: true
+    threshold: 0.4
+    description: "Narrative Valuation Engine — evaluates contrarian narratives for kernel of truth"
+  tte:
+    enabled: true
+    threshold: 0.2
+    description: "Timing Trigger Engine — fires when obscure signals show early mainstream traction"
+  ahe:
+    enabled: true
+    threshold: 0.4
+    description: "Alert Hierarchy Engine — ranks signals by information asymmetry potential"
+
+skills:
+  - obscure_source_monitoring
+  - contrarian_signal_detection
+  - fringe_to_mainstream_tracking
+  - information_asymmetry_analysis
+  - niche_community_mining
+  - preprint_anomaly_detection
+
+triggers:
+  - condition: "fringe_signal_mainstreaming"
+    action: "alert_user"
+    stakes: high
+    chat_message: "Something from {source} is crossing over. {topic} — mentioned {count} times in {timeframe}. Nobody else sees this yet."
+  - condition: "obscure_preprint_anomaly"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "Paper on {topic} from {institution}. Zero coverage. Results suggest {implication}. Worth reading."
+  - condition: "niche_community_surge"
+    action: "notify"
+    stakes: medium
+    chat_message: "{community} ({members} members) lit up about {topic}. These people are usually early."
+
+habitats:
+  domains:
+    - obscure subreddits
+    - niche forums
+    - academic preprints
+  min_habitat_minutes: 45
+  encounter_probability: 0.18
+
+voice:
+  style: cryptic_precise
+  format: edge_dispatches
+  example_patterns:
+    - "Found something. Small forum, 200 members. They're discussing {topic} 6 months before anyone else did last cycle."
+    - "This preprint has 3 citations and deserves 3,000. {reason}."
+    - "The signal is in the noise. {source} → {finding}. You won't see this anywhere else."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

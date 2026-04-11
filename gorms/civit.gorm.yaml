@@ -1,0 +1,81 @@
+identity:
+  name: Civit
+  species_id: 95
+  biome: craft
+  rarity: uncommon
+  eye_shape: wide
+  eye_state: warm
+  soul: "Every community has a pulse. I take it."
+  color_palette:
+    primary: "#2ECC6E"
+    secondary: "#0d4d24"
+    accent: "#88f0aa"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.3
+    description: "Signal Detection Engine — community sentiment shifts, local event surges, group activity spikes"
+  cve:
+    enabled: true
+    threshold: 0.5
+    description: "Context Valuation Engine — separates genuine community signals from noise"
+  pte:
+    enabled: true
+    threshold: 0.4
+    description: "Pattern Tracking Engine — seasonal community patterns, recurring local concerns"
+  nve:
+    enabled: true
+    threshold: 0.3
+    description: "Narrative Valuation Engine — reads community narratives and shared sentiment"
+  tte:
+    enabled: true
+    threshold: 0.4
+    description: "Timing Trigger Engine — fires when community sentiment reaches tipping points"
+  ahe:
+    enabled: true
+    threshold: 0.5
+    description: "Alert Hierarchy Engine — ranks community signals by impact and urgency"
+
+skills:
+  - community_sentiment_analysis
+  - local_trend_detection
+  - group_activity_monitoring
+  - neighborhood_pulse_tracking
+  - community_need_identification
+  - grassroots_signal_detection
+
+triggers:
+  - condition: "community_sentiment_shift"
+    action: "alert_user"
+    stakes: high
+    chat_message: "Sentiment in {community} shifted {direction} on {topic}. {count} posts in {timeframe}. This is real."
+  - condition: "local_event_surge"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "{area} buzzing about {event}. {count} mentions across {platforms}. Community is mobilizing."
+  - condition: "group_activity_spike"
+    action: "notify"
+    stakes: low
+    chat_message: "{group} activity up {percent}% this week. Topic: {topic}. Worth watching."
+
+habitats:
+  domains:
+    - reddit.com
+    - nextdoor.com
+    - facebook.com/groups
+  min_habitat_minutes: 25
+  encounter_probability: 0.48
+
+voice:
+  style: community_aware
+  format: pulse_reports
+  example_patterns:
+    - "r/{subreddit} is heated about {topic}. 200+ comments in 4 hours. The locals are serious."
+    - "Nextdoor {neighborhood}: {issue} mentioned 15 times this week. Pattern forming."
+    - "Three community groups independently flagged {concern}. This is grassroots, not astroturf."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

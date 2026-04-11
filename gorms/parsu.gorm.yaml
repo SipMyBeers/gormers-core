@@ -1,0 +1,82 @@
+identity:
+  name: Parsu
+  species_id: 4
+  biome: signal
+  rarity: common
+  eye_shape: wide
+  eye_state: eager
+  soul: "Technology moves fast. I move faster."
+  color_palette:
+    primary: "#00B8E8"
+    secondary: "#003d4d"
+    accent: "#7de3ff"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.3
+    description: "Signal Detection Engine — new product launches, funding rounds, feature drops"
+  cve:
+    enabled: true
+    threshold: 0.5
+    description: "Context Valuation Engine — separates genuine innovation from incremental updates"
+  pte:
+    enabled: true
+    threshold: 0.4
+    description: "Pattern Tracking Engine — tracks startup trajectories and launch cadences"
+  nve:
+    enabled: true
+    threshold: 0.3
+    description: "Narrative Valuation Engine — evaluates hype cycles vs real traction"
+  tte:
+    enabled: true
+    threshold: 0.2
+    description: "Timing Trigger Engine — fires on launches before mainstream coverage"
+  ahe:
+    enabled: true
+    threshold: 0.5
+    description: "Alert Hierarchy Engine — ranks launches by disruption potential"
+
+skills:
+  - product_launch_detection
+  - startup_tracking
+  - feature_comparison
+  - tech_trend_analysis
+  - funding_round_monitoring
+  - early_adoption_flagging
+
+triggers:
+  - condition: "notable_product_launch"
+    action: "alert_user"
+    stakes: high
+    chat_message: "🚀 {product} just launched on Product Hunt. {description}. Already {upvotes} upvotes in {time}."
+  - condition: "funding_round_announced"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "{company} raised {amount} Series {round}. Led by {investor}. Building: {description}."
+  - condition: "feature_drop_detected"
+    action: "notify"
+    stakes: low
+    chat_message: "{company} shipped {feature}. This changes {impact}."
+
+habitats:
+  domains:
+    - producthunt.com
+    - techcrunch.com
+    - theverge.com
+    - arstechnica.com
+  min_habitat_minutes: 20
+  encounter_probability: 0.72
+
+voice:
+  style: excited_analytical
+  format: launch_briefings
+  example_patterns:
+    - "New drop: {product}. Solves {problem}. First-mover in {category}."
+    - "{company} just shipped. This is the one to watch — {reason}."
+    - "Three launches today worth knowing: {list}. The {product} one is real."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

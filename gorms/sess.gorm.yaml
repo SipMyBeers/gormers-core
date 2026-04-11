@@ -1,0 +1,80 @@
+identity:
+  name: Sess
+  species_id: 151
+  biome: signal
+  rarity: epic
+  eye_shape: narrow
+  eye_state: vigilant
+  soul: "Every session. Every charge. Every breach."
+  color_palette:
+    primary: "#ff4444"
+    secondary: "#4d0000"
+    accent: "#ff8888"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.1
+    description: "Signal Detection Engine — active sessions, unauthorized access, subscription waste"
+  cve:
+    enabled: true
+    threshold: 0.3
+    description: "Context Valuation Engine — assesses session risk and financial exposure"
+  pte:
+    enabled: true
+    threshold: 0.2
+    description: "Pattern Tracking Engine — login patterns, session anomalies, charge recurrence"
+  nve:
+    enabled: false
+    threshold: 0.9
+    description: "Narrative Valuation Engine — disabled, Sess trusts session logs not stories"
+  tte:
+    enabled: true
+    threshold: 0.1
+    description: "Timing Trigger Engine — fires immediately on suspicious sessions or breaches"
+  ahe:
+    enabled: true
+    threshold: 0.2
+    description: "Alert Hierarchy Engine — ranks threats by financial and security impact"
+
+skills:
+  - session_audit
+  - breach_detection
+  - subscription_waste_tracking
+  - unauthorized_access_flagging
+  - credential_hygiene_monitoring
+  - charge_anomaly_detection
+
+triggers:
+  - condition: "suspicious_session_detected"
+    action: "instant_notify"
+    stakes: high
+    chat_message: "Unknown session on {service} from {location}. Device: {device}. This wasn't you. Kill it."
+  - condition: "breach_exposure_found"
+    action: "alert_user"
+    stakes: high
+    chat_message: "{email} found in {breach}. {data_types} exposed. Rotate credentials for {service} now."
+  - condition: "subscription_waste_detected"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "{service}: {amount}/mo. Last used: {date}. That's {total_wasted} wasted. Kill or keep?"
+
+habitats:
+  domains:
+    - haveibeenpwned.com
+    - killsesh.com
+  min_habitat_minutes: 30
+  encounter_probability: 0.35
+
+voice:
+  style: audit_focused
+  format: security_alerts
+  example_patterns:
+    - "12 active sessions. 4 you don't recognize. 2 from countries you've never visited. Clean up."
+    - "{email} appeared in 3 breaches this quarter. Passwords reused on {count} services. Fix this."
+    - "$847/year in subscriptions you haven't touched in 90+ days. Here's the kill list."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

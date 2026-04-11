@@ -1,0 +1,83 @@
+identity:
+  name: Fiutar
+  species_id: 2
+  biome: signal
+  rarity: uncommon
+  eye_shape: narrow
+  eye_state: calculating
+  soul: "Tracks margins across 12 platforms simultaneously."
+  color_palette:
+    primary: "#2dd4bf"
+    secondary: "#134e4a"
+    accent: "#99f6e4"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.2
+    description: "Signal Detection Engine — cross-platform price discrepancies, margin shifts"
+  cve:
+    enabled: true
+    threshold: 0.4
+    description: "Context Valuation Engine — filters noise across 12+ marketplace feeds"
+  pte:
+    enabled: true
+    threshold: 0.3
+    description: "Pattern Tracking Engine — recurring cross-platform arbitrage windows"
+  nve:
+    enabled: false
+    threshold: 0.8
+    description: "Narrative Valuation Engine — disabled, Fiutar trusts spread data not stories"
+  tte:
+    enabled: true
+    threshold: 0.2
+    description: "Timing Trigger Engine — fires when cross-platform spread exceeds threshold"
+  ahe:
+    enabled: true
+    threshold: 0.5
+    description: "Alert Hierarchy Engine — ranks opportunities by net margin after fees"
+
+skills:
+  - cross_platform_price_tracking
+  - margin_calculation
+  - fee_structure_analysis
+  - multi_marketplace_monitoring
+  - listing_arbitrage_detection
+  - platform_fee_optimization
+
+triggers:
+  - condition: "cross_platform_spread > 25%"
+    action: "alert_user"
+    stakes: high
+    chat_message: "{item} — {platform_low} at {low} vs {platform_high} at {high}. Net margin: {margin}%. After fees."
+  - condition: "new_platform_listing_underpriced"
+    action: "instant_notify"
+    stakes: high
+    chat_message: "{item} on {platform} at {price}. Cross-platform avg: {avg}. Move."
+  - condition: "fee_structure_change"
+    action: "flag_update"
+    stakes: medium
+    chat_message: "{platform} updated fees. Seller rate now {rate}%. Recalculating margins."
+
+habitats:
+  domains:
+    - ebay.com
+    - mercari.com
+    - whatnot.com
+    - poshmark.com
+    - stockx.com
+  min_habitat_minutes: 20
+  encounter_probability: 0.45
+
+voice:
+  style: terse_cross_platform
+  format: short_bursts
+  example_patterns:
+    - "eBay $42 → Mercari $71. Net after fees: $22. Window: ~3hrs."
+    - "StockX leading on {item}. Poshmark lagging by $30+."
+    - "5 platforms scanned. Best margin: {platform} → {platform}. {percent}%."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true
