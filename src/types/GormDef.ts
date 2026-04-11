@@ -84,3 +84,23 @@ export function getDisplayName(name: string, skillClaims: number): string {
   const stage = getEvolutionStage(skillClaims);
   return stage.suffix ? `${name} · ${stage.suffix}` : name;
 }
+
+// ─── HUNT SYSTEM ─────────────────────────────────────
+
+export interface HuntState {
+  species_id: number;
+  species_name: string;
+  biome: string;
+  rarity: string;
+  signal_strength: number;     // 0-100
+  status: 'dormant' | 'tracking' | 'close' | 'encounter' | 'captured' | 'missed';
+  breadcrumbs: HuntBreadcrumb[];
+  encounter_window_expires?: number;  // unix timestamp, null if no window
+  territory_domains: string[];
+}
+
+export interface HuntBreadcrumb {
+  text: string;
+  timestamp: number;
+  signal_delta: number;  // how much this added to signal_strength
+}
