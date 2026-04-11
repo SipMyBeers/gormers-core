@@ -85,7 +85,7 @@ export function validateGormDef(def: Partial<GormDef>): { valid: boolean; errors
 // ─── DIRECTORY LOADING ───────────────────────────────
 
 export function loadGormDirectory(dirPath: string): GormDef[] {
-  const files = fs.readdirSync(dirPath).filter((f: string) => f.endsWith('.gorm.yaml'));
+  const files = fs.readdirSync(dirPath).filter((f: string) => f.endsWith('.gorm'));
   return files.map((f: string) => parseGormFile(path.join(dirPath, f)));
 }
 
@@ -128,7 +128,7 @@ export function decryptGorm(encryptedData: Buffer, passphrase: string): string {
 
 export function writeEncryptedGormFile(def: GormDef, filePath: string, passphrase: string): void {
   const encrypted = encryptGorm(serializeGormYaml(def), passphrase);
-  fs.writeFileSync(filePath.replace('.yaml', '.encrypted'), encrypted);
+  fs.writeFileSync(filePath + '.encrypted', encrypted);
 }
 
 export function readEncryptedGormFile(filePath: string, passphrase: string): GormDef {

@@ -47,7 +47,7 @@ def load_gorm_directory(dir_path: str) -> list[dict]:
     """Load all .gorm.yaml files from a directory."""
     gorms = []
     for fname in sorted(os.listdir(dir_path)):
-        if fname.endswith('.gorm.yaml'):
+        if fname.endswith('.gorm'):
             gorms.append(parse_gorm_file(os.path.join(dir_path, fname)))
     return gorms
 
