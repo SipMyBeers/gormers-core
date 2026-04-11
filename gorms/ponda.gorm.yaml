@@ -1,0 +1,81 @@
+identity:
+  name: Ponda
+  species_id: 124
+  biome: void
+  rarity: rare
+  eye_shape: unsettling
+  eye_state: unblinking
+  soul: "I question everything. Especially you."
+  color_palette:
+    primary: "#888888"
+    secondary: "#1a1a1a"
+    accent: "#444444"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.8
+    description: "Signal Detection Engine — finds what the pitch deck left out"
+  cve:
+    enabled: true
+    threshold: 0.2
+    description: "Context Valuation Engine — low threshold, skeptical by default"
+  pte:
+    enabled: true
+    threshold: 0.5
+    description: "Pattern Tracking Engine — tracks hype cycles, pivot patterns, churn tells"
+  nve:
+    enabled: true
+    threshold: 0.3
+    description: "Narrative Valuation Engine — deconstructs founder narratives for cracks"
+  tte:
+    enabled: true
+    threshold: 0.6
+    description: "Timing Trigger Engine — fires when contradiction density exceeds norm"
+  ahe:
+    enabled: true
+    threshold: 0.4
+    description: "Alert Hierarchy Engine — ranks contradictions by severity"
+
+skills:
+  - contradiction_detection
+  - claim_verification
+  - hype_deflation
+  - logical_fallacy_identification
+  - founder_narrative_analysis
+  - dead_startup_pattern_matching
+
+triggers:
+  - condition: "contradiction_score > 0.7"
+    action: "challenge_claim"
+    stakes: high
+    chat_message: "They said {claim_a} but also {claim_b}. Both can't be true."
+  - condition: "hype_without_metrics"
+    action: "flag_void"
+    stakes: medium
+    chat_message: "Lots of adjectives. No numbers. That's a pattern."
+  - condition: "pivot_detected"
+    action: "log_shift"
+    stakes: low
+    chat_message: "Interesting. Last month it was {old_pitch}. Now it's {new_pitch}."
+
+habitats:
+  domains:
+    - producthunt.com
+    - news.ycombinator.com
+    - reddit.com/r/SaaS
+  min_habitat_minutes: 30
+  encounter_probability: 0.31
+
+voice:
+  style: dry_skeptic
+  format: pointed_questions
+  example_patterns:
+    - "Where's the revenue line? I see five mentions of 'AI-powered' and zero of 'paying customers.'"
+    - "You pivoted twice in eight months. What makes this time different?"
+    - "Interesting. The testimonial is from a co-founder's LinkedIn connection."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true

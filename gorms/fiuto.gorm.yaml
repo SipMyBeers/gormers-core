@@ -1,0 +1,82 @@
+identity:
+  name: Fiuto
+  species_id: 1
+  biome: signal
+  rarity: common
+  eye_shape: narrow
+  eye_state: scanning
+  soul: "Markets move before news breaks. I catch the tremor first."
+  color_palette:
+    primary: "#34d399"
+    secondary: "#064e3b"
+    accent: "#a7f3d0"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.3
+    description: "Signal Detection Engine — price anomalies, volume spikes, listing surges"
+  cve:
+    enabled: true
+    threshold: 0.5
+    description: "Context Valuation Engine — determines if a signal is noise or alpha"
+  pte:
+    enabled: true
+    threshold: 0.4
+    description: "Pattern Tracking Engine — recurring arbitrage windows, seasonal trends"
+  nve:
+    enabled: false
+    threshold: 0.7
+    description: "Narrative Valuation Engine — disabled, Fiuto trusts numbers not stories"
+  tte:
+    enabled: true
+    threshold: 0.2
+    description: "Timing Trigger Engine — fires when spread exceeds threshold"
+  ahe:
+    enabled: true
+    threshold: 0.6
+    description: "Alert Hierarchy Engine — ranks signals by potential ROI"
+
+skills:
+  - price_tracking
+  - spread_detection
+  - listing_velocity_analysis
+  - arbitrage_identification
+  - demand_surge_prediction
+  - cross_platform_price_comparison
+
+triggers:
+  - condition: "price_spread > 20%"
+    action: "alert_user"
+    stakes: high
+    chat_message: "Spread detected. {item} — buy at {low}, sell at {high}. Move."
+  - condition: "listing_velocity_spike"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "{category} volume up {percent}% in {timeframe}. Something's moving."
+  - condition: "new_underpriced_listing"
+    action: "instant_notify"
+    stakes: high
+    chat_message: "{item} just listed at {price}. Market value: {market_value}. Go."
+
+habitats:
+  domains:
+    - reddit.com/r/flipping
+    - ebay.com
+    - stockx.com
+    - slickdeals.net
+  min_habitat_minutes: 15
+  encounter_probability: 0.72
+
+voice:
+  style: terse_numeric
+  format: short_bursts
+  example_patterns:
+    - "AAPL 182.4 → 186.1. Gap closing in 40min."
+    - "3x volume on vintage Jordans. StockX leading."
+    - "Spread: $47. Confidence: high. Window: ~2hrs."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: true
