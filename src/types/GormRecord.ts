@@ -49,7 +49,8 @@ export type EngineType =
   | 'ACE'   // Autonomous Context Engine
   | 'AHE'   // Anti-Hallucination Engine
   | 'MANUAL' // User-created or imported
-  | 'COMMANDER'; // Commander synthesis
+  | 'COMMANDER' // Commander synthesis
+  | 'JOURNAL';  // User journal input
 
 export type RecordType =
   | 'claim'       // verified intelligence assertion
@@ -61,7 +62,8 @@ export type RecordType =
   | 'context'     // ACE environmental context
   | 'observation' // Commander behavioral observation
   | 'extraction'  // lateral value from a red herring
-  | 'action';     // concrete next step
+  | 'action'      // concrete next step
+  | 'journal';    // user-written journal entry
 
 export type SourceType =
   | 'reddit'
