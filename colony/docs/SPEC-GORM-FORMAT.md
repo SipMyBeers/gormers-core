@@ -135,3 +135,30 @@ response = await call_gemma(system=system_prompt, prompt=content)
 ```
 
 The character is the config. The markdown is the instruction set.
+
+## Instance vs Blueprint
+
+A `.gorm` file is a **species blueprint**, not a creature.
+
+Copying a `.gorm` file gives you the recipe. But deploying requires a server-side unlock in the species registry. The value is the trained instance — months of accumulated GormRecords, tuned thresholds, deployment history. None of that transfers when a file is copied.
+
+**The file can be copied. The creature cannot.**
+
+### Rarity Tiers
+
+| Tier | Species IDs | Unlock Method |
+|------|------------|---------------|
+| Common | 1-120 (workers) | Auto-unlocked for all users |
+| Uncommon | Mark specialists | Feed 10 URLs to relevant biome |
+| Rare | Prime specialists + Apex leaders | Complete Hunt encounter (3 specific sources) |
+| Legendary | 151 (Atlas) | One per colony, auto-created |
+
+### Anti-sharing Design
+
+Species deployment requires server-side unlock verification. A .gorm file without a corresponding unlock record = locked in Gormex. Sharing the file is free marketing — the recipient still needs to earn or purchase the unlock.
+
+### Revenue Model
+
+1. **Species unlocks** — free/hunt/purchase (acquisition)
+2. **Skill files** — marketplace purchase (capability expansion)
+3. **Expert Gorm subscriptions** — monthly access to trained instances (core revenue, 70/30 split)
