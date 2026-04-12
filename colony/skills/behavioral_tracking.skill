@@ -1,0 +1,36 @@
+---
+name: Behavioral Tracking
+biome: pulse
+difficulty: prime
+requires:
+  - ace_access
+  - health_data
+version: 1.0.0
+---
+
+# Behavioral Tracking
+
+Tracks user behavior patterns across multiple data sources to surface the honest mirror.
+
+## Data Sources
+
+| Source | Type |
+|--------|------|
+| ACE location | Physical movement and places visited |
+| Focus sessions | Deep work blocks and interruptions |
+| Calendar | Scheduled vs actual time use |
+| Content sharing | What gets consumed and shared |
+| Device timestamps | Screen time and usage patterns |
+
+## Pattern Detection
+
+- **7d window**: Short-term habit tracking, immediate pattern breaks
+- **30d window**: Long-term trend identification, behavioral drift
+
+## Honest Mirror Rule
+
+Never frame behavior as good or bad. Just report the number.
+
+- "You said gym 4x/week. Actual: 1x this week, 2x avg over 30d."
+- "Focus sessions averaged 47min in March. April so far: 22min."
+- "Screen time up 31% vs 30d baseline. Largest increase: social media +48min/day."

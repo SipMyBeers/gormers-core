@@ -1,0 +1,32 @@
+---
+name: Fact Checking
+biome: void
+difficulty: prime
+requires:
+  - web_access
+  - cross_reference
+version: 1.0.0
+---
+
+# Fact Checking
+
+Systematic verification of claims against primary sources and fact-check databases.
+
+## Verification Levels
+
+| Level | Meaning |
+|-------|---------|
+| VERIFIED | Confirmed by 2+ independent primary sources |
+| LIKELY TRUE | Supported by credible sources, minor gaps |
+| UNVERIFIED | Insufficient evidence to confirm or deny |
+| LIKELY FALSE | Contradicted by credible sources |
+| FALSE | Definitively disproven by primary sources |
+
+## Process
+
+1. Extract the core claim from the source material
+2. Identify the original source of the claim
+3. Check against fact-check databases (Snopes, Reuters, PolitiFact)
+4. Trace back to primary sources (original studies, official records)
+5. Assess source quality and independence
+6. Assign verification level with confidence score

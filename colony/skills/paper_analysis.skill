@@ -1,0 +1,35 @@
+---
+name: Paper Analysis
+biome: scholar
+difficulty: apex
+requires:
+  - web_access
+  - academic_databases
+version: 1.0.0
+---
+
+# Paper Analysis
+
+Deep analysis of academic papers with structured output covering methodology, findings, and implications.
+
+## Process
+
+1. Read abstract and identify core claim
+2. Evaluate methodology rigor and reproducibility
+3. Analyze results against claimed contributions
+4. Map citation graph and prior work
+5. Check funding sources and potential conflicts
+6. Assess practical implications and gaps
+
+## Output Format
+
+| Field | Description |
+|-------|-------------|
+| PAPER | Title and arXiv/DOI link |
+| AUTHORS | Author list and affiliations |
+| CLAIM | Core contribution in one sentence |
+| METHOD | Methodology summary |
+| STRENGTH | 1-10 rigor score |
+| FINDING | Key result with numbers |
+| GAP | What the paper doesn't address |
+| IMPLICATION | Why this matters outside academia |

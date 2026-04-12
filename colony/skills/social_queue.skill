@@ -1,0 +1,36 @@
+---
+name: Social Queue
+biome: craft
+difficulty: mark
+requires:
+  - record_access
+  - content_generation
+version: 1.0.0
+---
+
+# Social Queue
+
+Scans the last 24h of records with confidence >0.7, generates platform-appropriate posts, and queues them for user approval.
+
+## Process
+
+1. Scan records from the last 24h
+2. Filter for confidence > 0.7
+3. Generate platform-appropriate post drafts
+4. Queue drafts for user approval
+5. Post on approval or discard on rejection
+
+## Platform Voices
+
+| Platform | Voice | Constraints |
+|----------|-------|-------------|
+| Twitter | Sharp, concise, punchy | 280 chars, no fluff |
+| LinkedIn | Professional, insight-driven | Structured, value-forward |
+| Discord | Casual, conversational | Community tone, can be longer |
+
+## Rules
+
+- Never post without user approval
+- One post per record per platform
+- Respect platform rate limits
+- Include source attribution when possible

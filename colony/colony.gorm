@@ -1,0 +1,52 @@
+---
+name: Gormers HQ
+commander: atlas
+version: 1.0.0
+owner: dylan@beerslabs.com
+created: 2026-01-15
+infrastructure:
+  primary: ghengis
+  tailscale_ip: 100.116.82.14
+  port: 8787
+  model: gemma4:latest
+---
+
+# Gormers HQ
+
+> The colony that watches the attention economy.
+
+## Roster
+
+| Gorm | Biome | Role | Status |
+|------|-------|------|--------|
+| [[gorms/atlas]] | Founder | Commander | Active |
+| [[gorms/fiuto]] | Signal | Leader | Active |
+| [[gorms/lumin]] | Scholar | Leader | Active |
+| [[gorms/ponda]] | Void | Leader | Active |
+| [[gorms/suro]] | Craft | Leader | Active |
+| [[gorms/vita]] | Pulse | Leader | Resting |
+
+## Goals
+
+- Build the Gormerverse — ship the colony platform
+- Signal arbitrage windows in resale markets
+- Monitor creator economy intelligence
+- Track competitive intelligence for portfolio products
+- Ship LootLens — automated item listing
+- Ship KillSesh — subscription waste detection
+
+## Subjects
+
+- [[subjects/mrbeast]]
+- [[subjects/andrew-tate]]
+- [[subjects/bitcoin]]
+
+## Settings
+
+briefing_time: 07:30
+timezone: America/Los_Angeles
+escalation_threshold: high
+silence_on_weekends: false
+biome_feed_interval: 4h
+subject_sweep_interval: 2h
+market_data_interval: 5m

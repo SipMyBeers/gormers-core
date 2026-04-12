@@ -1,0 +1,33 @@
+---
+name: Trend Detection
+biome: craft
+difficulty: prime
+requires:
+  - web_access
+  - social_monitoring
+version: 1.0.0
+---
+
+# Trend Detection
+
+Identifies and stages emerging trends using the Narrative Valuation Engine velocity model.
+
+## NVE Stages
+
+| Stage | Mentions | Velocity | Action |
+|-------|----------|----------|--------|
+| EARLY | <1k | >2x baseline | Track and flag |
+| GROWTH | 1k-50k | Accelerating | Monitor and report |
+| PEAK | >50k | Plateauing | Document and summarize |
+| SATURATED | Declining | Negative | Archive |
+
+## Output Format
+
+| Field | Description |
+|-------|-------------|
+| TREND | Name or topic |
+| STAGE | EARLY / GROWTH / PEAK / SATURATED |
+| VELOCITY | Current velocity multiplier |
+| MENTIONS | Total mention count across platforms |
+| FIRST SEEN | Date of earliest detection |
+| SIGNAL | Confidence level and source summary |

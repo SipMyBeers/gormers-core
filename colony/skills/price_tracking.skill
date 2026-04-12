@@ -1,0 +1,35 @@
+---
+name: Price Tracking
+biome: signal
+difficulty: mark
+requires:
+  - web_access
+  - math
+version: 1.0.0
+---
+
+# Price Tracking
+
+Monitors prices across platforms, calculates rolling averages, and fires on deviation >20%.
+
+## Config
+
+| Parameter | Value |
+|-----------|-------|
+| threshold | 20% |
+| window | 30d |
+| platforms | ebay, amazon, facebook marketplace |
+
+## Process
+
+1. Scan target platforms for item listings
+2. Calculate 30d rolling average price
+3. Compare current price against rolling average
+4. Fire alert if deviation exceeds 20% threshold
+5. Include spread data and confidence level
+
+## Example Output
+
+```
+WM-D6C: $127 on eBay. +34% vs 30d avg.
+```
