@@ -155,3 +155,77 @@ export interface TrajectoryModel {
   gap_percentage: number;
   minimum_intervention: string;
 }
+
+// ─── PROJECT ROOMS ───────────────────────────────
+
+export interface ProjectRoom {
+  id: string;
+  project_slug: string;
+  name: string;
+  description: string;
+  room_type: RoomType;
+  gorm_ids: string[];
+  position: { row: number; col: number };
+  feeds_into: string[];
+  color?: string;
+}
+
+export type RoomType =
+  | 'research'
+  | 'analysis'
+  | 'signals'
+  | 'outreach'
+  | 'quality_gate'
+  | 'output'
+  | 'monitoring'
+  | 'creative'
+  | 'custom';
+
+export const ROOM_TYPE_LABELS: Record<RoomType, { label: string; icon: string; color: string }> = {
+  research:     { label: 'Research',     icon: '\u{1F4DA}', color: '#b55adc' },
+  analysis:     { label: 'Analysis',     icon: '\u{1F50D}', color: '#41a6f6' },
+  signals:      { label: 'Signals',      icon: '\u{1F4E1}', color: '#38b764' },
+  outreach:     { label: 'Outreach',     icon: '\u{1F4E4}', color: '#f77622' },
+  quality_gate: { label: 'Quality Gate', icon: '\u{1F6E1}', color: '#e64539' },
+  output:       { label: 'Output',       icon: '\u{1F4E6}', color: '#fee761' },
+  monitoring:   { label: 'Monitoring',   icon: '\u{1F441}', color: '#3cc68a' },
+  creative:     { label: 'Creative',     icon: '\u{1F3A8}', color: '#e8519e' },
+  custom:       { label: 'Custom',       icon: '\u2699',    color: '#5d6b82' },
+};
+
+// ─── SUBJECT TRACKING ────────────────────────────
+
+export interface Subject {
+  id: string;
+  name: string;
+  entity_type: SubjectEntityType;
+  tier: 1 | 2 | 3;
+  assigned_gorms: string[];
+  data_streams: DataStream[];
+  alert_thresholds: AlertThreshold[];
+  colony_slug?: string;
+  color: string;
+  status: 'active' | 'paused' | 'archived';
+  created_at: number;
+}
+
+export type SubjectEntityType =
+  | 'person'
+  | 'company'
+  | 'topic'
+  | 'legislation'
+  | 'market'
+  | 'competitor'
+  | 'creator';
+
+export interface DataStream {
+  source: string;
+  source_type: string;
+  description: string;
+  active: boolean;
+}
+
+export interface AlertThreshold {
+  condition: string;
+  action: 'brief' | 'immediate' | 'silence';
+}
