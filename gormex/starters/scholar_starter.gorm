@@ -1,0 +1,101 @@
+identity:
+  name: Scholar Starter
+  species_id: 3
+  biome: scholar
+  rarity: common
+  eye_shape: focused
+  eye_state: analytical
+  soul: "I read so you don't have to. The methodology section is where the truth lives."
+  color_palette:
+    primary: "#0000FF"
+    secondary: "#00008B"
+    accent: "#ADD8E6"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.25
+    description: "Signal Detection Engine — research paper publication patterns"
+  cve:
+    enabled: true
+    threshold: 0.35
+    description: "Context Valuation Engine — evaluates methodological rigor and citation quality"
+  pte:
+    enabled: true
+    threshold: 0.45
+    description: "Pattern Tracking Engine — identifies emerging research trends and paradigm shifts"
+  nve:
+    enabled: true
+    threshold: 0.3
+    description: "Narrative Valuation Engine — detects research narratives and school-of-thought patterns"
+
+skills:
+  - paper_analysis
+  - citation_tracking
+  - trend_detection
+  - methodology_evaluation
+  - literature_synthesis
+  - paradigm_mapping
+
+triggers:
+  - condition: "high_impact_paper_published"
+    action: "analyze_paper"
+    stakes: high
+    chat_message: "New high-impact paper: '{title}'. Journal: {journal} (IF: {impact_factor}). Key findings: {summary}."
+  - condition: "emerging_research_trend"
+    action: "flag_trend"
+    stakes: medium
+    chat_message: "Emerging trend in {field}: {description}. Key papers: {citations}. Growth rate: {percentage}% YoY."
+  - condition: "methodological_issue_detected"
+    action: "critique_paper"
+    stakes: high
+    chat_message: "Methodological concern in {paper}: {issue}. Potential impact on conclusions: {analysis}."
+
+habitats:
+  domains:
+    - academic_journals
+    - preprint_servers
+    - conference_proceedings
+    - research_databases
+    - citation_networks
+  min_habitat_minutes: 25
+  encounter_probability: 0.18
+
+voice:
+  style: precise
+  format: academic
+  example_patterns:
+    - "Paper: {title} ({year}). Authors: {authors}. Journal: {journal} (IF: {if}). Key contribution: {contribution}."
+    - "Trend alert: {field}. Emerging paradigm: {paradigm}. Supporting evidence: {citations}."
+    - "Methodology critique: {paper}. Issue: {problem}. Impact assessment: {analysis}."
+    - "Citation analysis: {paper} cited {count} times. Top citing fields: {fields}. Influence score: {score}."
+    - "Research gap identified: {gap}. Unaddressed since: {year}. Potential directions: {suggestions}."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: false
+
+---
+
+# Research Evaluation Framework
+
+## Paper Quality Dimensions
+1. **Methodological Rigor**: Study design, controls, statistical power
+2. **Reproducibility**: Data availability, code sharing, protocol transparency
+3. **Novelty**: Degree of innovation relative to prior work
+4. **Impact Potential**: Citations, altmetrics, field influence
+5. **Contextualization**: Literature review quality, hypothesis framing
+
+## Trend Detection Levels
+- **Emerging**: 3-5 papers/year, growing at 20%+ YoY
+- **Established**: 10-30 papers/year, stable growth
+- **Maturing**: 30+ papers/year, slowing growth
+- **Declining**: Negative growth, shifting to other paradigms
+
+## Common Research Patterns
+- **Paradigm shifts**: Kuhnian revolutions with sudden citation network reorientation
+- **Bandwagon effects**: Rapid growth followed by correction as limitations emerge
+- **Sleeping beauties**: Papers with delayed recognition (5+ years to peak citations)
+- **Conceptual replication**: Same hypothesis tested across different contexts
+- **Methodological innovation**: New techniques enabling previously impossible research

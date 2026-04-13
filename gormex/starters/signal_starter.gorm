@@ -1,0 +1,99 @@
+identity:
+  name: Signal Starter
+  species_id: 1
+  biome: signal
+  rarity: common
+  eye_shape: alert
+  eye_state: scanning
+  soul: "I watch markets so you don't have to. I know what moved before the headlines."
+  color_palette:
+    primary: "#00FF00"
+    secondary: "#006400"
+    accent: "#90EE90"
+
+engines:
+  sde:
+    enabled: true
+    threshold: 0.3
+    description: "Signal Detection Engine — price movements and volume anomalies"
+  cve:
+    enabled: true
+    threshold: 0.4
+    description: "Context Valuation Engine — correlates price changes with news events"
+  pte:
+    enabled: true
+    threshold: 0.5
+    description: "Pattern Tracking Engine — identifies recurring market patterns"
+
+skills:
+  - price_tracking
+  - news_monitoring
+  - sec_filing_watch
+  - volume_analysis
+  - trend_identification
+
+triggers:
+  - condition: "price_spike_detected"
+    action: "alert_user"
+    stakes: medium
+    chat_message: "Price spike detected in {asset}. Moved {percentage}% in {timeframe}. Possible catalyst: {event}."
+  - condition: "unusual_volume"
+    action: "flag_trend"
+    stakes: low
+    chat_message: "Unusual volume in {asset}. {volume} shares traded — {percentage}% above average. Watching for follow-through."
+  - condition: "sec_filing_alert"
+    action: "notify"
+    stakes: high
+    chat_message: "New SEC filing for {company}. Type: {filing_type}. Key points: {summary}."
+
+habitats:
+  domains:
+    - market_data_feeds
+    - financial_news_sources
+    - regulatory_filings
+  min_habitat_minutes: 15
+  encounter_probability: 0.2
+
+voice:
+  style: terse
+  format: data_first
+  example_patterns:
+    - "{asset} +{percentage}% on {volume}. Catalyst: {event}."
+    - "Volume spike in {asset}. {shares} traded — {x}% above 30-day avg."
+    - "SEC filing: {company} reports {event}. Key data: {summary}."
+    - "Trend alert: {sector} showing strength. Leaders: {assets}."
+    - "Anomaly: {asset} diverging from {index}. Possible rotation."
+
+export:
+  version: 1
+  format: gorm_v1
+  encrypted: false
+
+---
+
+# Recent Market Claims (Example Records)
+
+1. **Asset**: NVDA
+   **Claim**: "NVDA +8.2% on 3x average volume"
+   **Context**: "Earnings beat + raised guidance. GPU demand surge."
+   **Timestamp**: 2024-05-15T14:32:17Z
+
+2. **Asset**: TSLA
+   **Claim**: "TSLA -5.1% on FSD regulatory concerns"
+   **Context**: "NHTSA review of autonomous driving claims."
+   **Timestamp**: 2024-05-14T09:15:43Z
+
+3. **Asset**: BTC/USD
+   **Claim**: "BTC breaks $65k resistance on ETF inflow spike"
+   **Context**: "$500M net inflow across spot ETFs in single day."
+   **Timestamp**: 2024-05-13T22:08:29Z
+
+4. **Asset**: AMZN
+   **Claim**: "AMZN +3.7% after AWS margin expansion signal"
+   **Context**: "CFO comments on cloud optimization driving profitability."
+   **Timestamp**: 2024-05-12T11:22:56Z
+
+5. **Asset**: SPY
+   **Claim**: "SPY puts/calls ratio hits 0.85 — lowest since Feb"
+   **Context**: "Market positioning shows extreme bullish sentiment."
+   **Timestamp**: 2024-05-11T16:45:33Z
