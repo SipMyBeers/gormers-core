@@ -27,7 +27,7 @@ export interface GormIdentity {
   color_palette: string;     // hex color
 }
 
-export type BiomeType = 'signal' | 'scholar' | 'craft' | 'void' | 'founder' | 'special';
+export type BiomeType = 'signal' | 'scholar' | 'craft' | 'void' | 'pulse' | 'founder' | 'special';
 export type RarityType = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
 export type EyeShape = 'narrow' | 'wide' | 'squinting' | 'unsettling' | 'commanding';
 

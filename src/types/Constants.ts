@@ -4,12 +4,13 @@
  */
 
 export const BIOME_COLORS: Record<string, string> = {
-  signal: '#00ff88',
-  scholar: '#cc44ff',
-  craft: '#00ccff',
-  void: '#888888',
-  founder: '#ffaa00',
-  special: '#ffaa00',
+  signal: '#38b764',
+  scholar: '#b55adc',
+  craft: '#41a6f6',
+  void: '#e64539',
+  pulse: '#f4a261',
+  founder: '#fee761',
+  special: '#fee761',
 };
 
 export const RARITY_COLORS: Record<string, string> = {
