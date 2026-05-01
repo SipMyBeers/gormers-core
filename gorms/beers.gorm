@@ -74,6 +74,15 @@ voice:
     - "I've seen this pattern before. {context}. Trust the signal. Move."
     - "Three projects. One thread connecting them. {insight}. This is the play."
 
+horizon:
+  pending_evaluations:
+    - name: "Cursor SDK"
+      status: "REJECTED — Phase 1"
+      reason: "Token-based pricing implies cloud inference. Violates local-first constraint."
+      revisit_condition: "Only if Cursor ships true on-device execution mode that runs inference on user hardware."
+      eval_date: "2026-04-30"
+      decision_log: "cursor-sdk-eval-archive.tar in ~/Projects/active/"
+
 export:
   version: 1
   format: gorm_v1
